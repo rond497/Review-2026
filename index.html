@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 — השנה שלי</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #111322;
+  --card: #1c2035;
+  --text: #f5f3ff;
+  --muted: #a5a7bd;
+  --purple: #a78bfa;
+  --orange: #ffad66;
+  --green: #68dfb1;
+  --pink: #ff83b6;
+  --blue: #75baff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Heebo', sans-serif;
+  padding: 35px 18px 60px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 35px 10px 45px;
+  animation: appear .8s ease both;
+}
+
+.eyebrow {
+  color: var(--green);
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 82px);
+  line-height: 1.05;
+  margin: 15px 0;
+  font-weight: 900;
+  background: linear-gradient(100deg, #a78bfa, #ff83b6, #ffad66);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #30344d;
+  border-radius: 22px;
+  padding: 25px;
+  overflow: hidden;
+  animation: appear .7s ease both;
+}
+
+.card:nth-child(2) { animation-delay: .1s; }
+.card:nth-child(3) { animation-delay: .2s; }
+.card:nth-child(4) { animation-delay: .3s; }
+.card:nth-child(5) { animation-delay: .4s; }
+.card:nth-child(6) { animation-delay: .5s; }
+
+.full { grid-column: 1 / -1; }
+
+.label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 25px;
+  margin: 0 0 15px;
+  font-weight: 800;
+}
+
+p {
+  line-height: 1.65;
+  margin: 8px 0;
+}
+
+.movie {
+  background: linear-gradient(135deg, #332657, #572b56);
+  border: none;
+  padding: 35px;
+}
+
+.movie h2 {
+  font-size: clamp(28px, 5vw, 45px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.movie .tagline {
+  font-size: 18px;
+  color: #e3d9ff;
+  max-width: 650px;
+}
+
+.movie .genre {
+  display: inline-block;
+  border: 1px solid #b69bea;
+  border-radius: 30px;
+  padding: 5px 13px;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+/* CHART */
+
+.chart-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 10px 0;
+}
+
+.donut {
+  width: 205px;
+  height: 205px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--purple) 0% 38%,
+    var(--orange) 38% 65%,
+    var(--green) 65% 85%,
+    var(--blue) 85% 100%
+  );
+  display: grid;
+  place-items: center;
+  position: relative;
+  animation: spinIn 1.2s ease both;
+}
+
+.donut::after {
+  content: "2026";
+  width: 135px;
+  height: 135px;
+  background: var(--card);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.legend {
+  min-width: 230px;
+  flex: 1;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #34374c;
+}
+
+.legend-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.percent {
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+/* TIMELINE */
+
+.timeline {
+  position: relative;
+  padding-right: 28px;
+  margin-top: 20px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  right: 7px;
+  top: 5px;
+  bottom: 5px;
+  width: 2px;
+  background: #45405e;
+}
+
+.event {
+  position: relative;
+  margin-bottom: 23px;
+}
+
+.event::before {
+  content: "";
+  position: absolute;
+  right: -26px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 0 0 12px var(--purple);
+}
+
+.event-date {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.event-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 2px 0;
+}
+
+.event p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 2px 0;
+}
+
+/* PERSONALITY */
+
+.personality {
+  text-align: center;
+  background: linear-gradient(145deg, #203b46, #1c2035);
+}
+
+.big-emoji {
+  font-size: 100px;
+  line-height: 1.5;
+  animation: float 3s ease-in-out infinite;
+}
+
+.personality h2 {
+  color: var(--green);
+  font-size: 29px;
+}
+
+.quote {
+  background: #292e46;
+  border-right: 4px solid var(--pink);
+  border-radius: 10px;
+  padding: 18px;
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+/* CHANGE */
+
+.change {
+  background: linear-gradient(135deg, #392a4b, #24213b);
+}
+
+.change strong {
+  color: var(--pink);
+}
+
+/* TASK */
+
+.task {
+  background: linear-gradient(135deg, #24463e, #1b3036);
+  border: none;
+}
+
+.task h2 {
+  color: var(--green);
+  font-size: 30px;
+}
+
+.task-number {
+  font-size: 65px;
+  font-weight: 900;
+  color: #68dfb1;
+  opacity: .9;
+}
+
+footer {
+  text-align: center;
+  color: #73778f;
+  font-size: 12px;
+  padding-top: 35px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spinIn {
+  from { transform: rotate(-90deg) scale(.7); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media(max-width: 650px) {
+  .grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .card { padding: 21px; }
+  .chart-wrap { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="eyebrow">RON'S YEAR IN REVIEW</div>
+  <h1>2026</h1>
+  <div class="subtitle">שנה של קוד, הוראה, שאלות טובות וקצת יותר מדי טאבים פתוחים.</div>
+</header>
+
+<div class="grid">
+
+  <!-- MOVIE -->
+  <section class="card movie full">
+    <div class="label">🎬 הסרט של השנה</div>
+    <h2>״המורה שלקח את העגלה״</h2>
+    <p class="tagline">
+      אדם אחד, כיתה של תלמידים, עשרות פרויקטים,
+      שלוש שפות תכנות, בינה מלאכותית אחת,
+      ושאלה אחת שחוזרת בכל פרק:
+      איך גורמים לאנשים באמת להבין?
+    </p>
+    <span class="genre">דרמה חינוכית · קומדיית פיתוח · מבוסס על שיחות אמיתיות</span>
+  </section>
+
+  <!-- TOPICS -->
+  <section class="card full">
+    <div class="label">📊 על מה הלכה השנה?</div>
+    <h2>ארבעת העולמות המרכזיים</h2>
+
+    <div class="chart-wrap">
+      <div class="donut"></div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-name">
+            <span class="dot" style="background:var(--purple)"></span>
+            הוראה ופדגוגיה
+          </div>
+          <span class="percent">38%</span>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-name">
+            <span class="dot" style="background:var(--orange)"></span>
+            תכנות ופיתוח תוכנה
+          </div>
+          <span class="percent">27%</span>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-name">
+            <span class="dot" style="background:var(--green)"></span>
+            AI וטכנולוגיות למידה
+          </div>
+          <span class="percent">20%</span>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-name">
+            <span class="dot" style="background:var(--blue)"></span>
+            טיולים, תרבות וסקרנות
+          </div>
+          <span class="percent">15%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      * הערכה — חלוקה פרשנית של נושאי השיחות, לא מדידה סטטיסטית של זמן או מספר הודעות.
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="card full">
+    <div class="label">⏳ התחנות של השנה</div>
+    <h2>2026 במסלול מהיר</h2>
+
+    <div class="timeline">
+
+      <div class="event">
+        <div class="event-date">לאורך השנה</div>
+        <div class="event-title">מורה, אבל לא מרצה</div>
+        <p>
+          בניית שיעורים שמעמידים את התלמידים במרכז:
+          עבודה עצמית, זוגות, משחקים, דיונים ופתרון בעיות.
+        </p>
+      </div>
+
+      <div class="event">
+        <div class="event-date">אביב–קיץ</div>
+        <div class="event-title">C# פוגש את הכיתה</div>
+        <p>
+          בניית תרגילים, משימות ומסלולי לימוד,
+          מהיסודות ועד מחלקות, עצמים ומערכים של עצמים.
+        </p>
+      </div>
+
+      <div class="event">
+        <div class="event-date">בהמשך השנה</div>
+        <div class="event-title">AI נכנס לכיתה</div>
+        <p>
+          לא לתת לבינה המלאכותית לפתור במקום התלמידים,
+          אלא להפוך אותה למורה פרטי, שותף לחשיבה
+          ואפילו מקור לטעויות שצריך לזהות.
+        </p>
+      </div>
+
+      <div class="event">
+        <div class="event-date">סתיו</div>
+        <div class="event-title">מנתונים לתובנות</div>
+        <p>
+          פרויקט Kaggle, ניתוח נתונים, רגרסיה ו-KNN.
+          התלמידים לא רק כותבים קוד — הם חוקרים שאלות.
+        </p>
+      </div>
+
+      <div class="event">
+        <div class="event-date">נובמבר–דצמבר</div>
+        <div class="event-title">עוברים לצד השני של השרת</div>
+        <p>
+          ASP.NET Razor Pages, SQL, Git ופרויקטים
+          של Client–Server. תכנון קורס שלם, לא רק שיעור.
+        </p>
+      </div>
+
+      <div class="event">
+        <div class="event-date">דצמבר</div>
+        <div class="event-title">הפוגה יפנית</div>
+        <p>
+          טוקיו, אדריכלות, מבנים מיוחדים,
+          טבע ומבשלות בירה. כי גם למתכנתים
+          מותר לצאת מה-IDE.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PERSONALITY -->
+  <section class="card personality">
+    <div class="label">🧬 הטיפוס של השנה</div>
+    <div class="big-emoji">🧑‍🏫</div>
+    <h2>המהנדס-המחנך</h2>
+    <p>
+      לא מסתפק בכך שמשהו עובד.
+      רוצה לדעת למה הוא עובד,
+      איך להסביר אותו,
+      ואיך לגרום לעוד 20 אנשים להבין אותו.
+    </p>
+    <div class="quote">
+      ״רגע, אבל מה באמת קורה בזיכרון?״
+    </div>
+  </section>
+
+  <!-- REPEATED QUESTION -->
+  <section class="card">
+    <div class="label">🔁 השאלה שחזרה שוב ושוב</div>
+    <h2 style="color:var(--orange)">איך מלמדים את זה באמת?</h2>
+    <p>
+      לא איך מעבירים חומר.
+      לא איך כותבים פתרון על הלוח.
+      אלא איך בונים פעילות שבה התלמידים
+      מבינים, מתנסים, טועים ומגלים בעצמם.
+    </p>
+    <p style="color:var(--muted);margin-top:20px">
+      ובגרסה הטכנולוגית:
+      ״מה בדיוק קורה מאחורי הקלעים?״
+    </p>
+  </section>
+
+  <!-- CHANGE -->
+  <section class="card change full">
+    <div class="label">🔍 משהו שאולי השתנה בלי ששמת לב</div>
+    <h2>ממהנדס שפותר בעיות — למי שמתכנן מערכות למידה</h2>
+    <p>
+      לאורך השיחות עולה שינוי מעניין:
+      פחות התמקדות בפתרון נקודתי,
+      יותר חשיבה על המערכת שמסביבו.
+    </p>
+    <p>
+      במקום רק לכתוב תרגיל ב-C#,
+      אתה מתכנן רצף למידה.
+      במקום רק להסביר מושג,
+      אתה בונה אפליקציה שתמחיש אותו.
+      במקום להשתמש ב-AI כדי לקבל תשובה,
+      אתה חושב איך ללמד תלמידים להשתמש בו נכון.
+    </p>
+    <p>
+      <strong>השינוי:</strong>
+      אתה לא רק מלמד מדעי המחשב.
+      אתה מתחיל לעצב את הדרך שבה לומדים אותם.
+    </p>
+  </section>
+
+  <!-- 2027 -->
+  <section class="card task full">
+    <div class="label">🚀 המשימה שלך ל-2027</div>
+    <div class="task-number">01</div>
+    <h2>לבנות משהו שאפשר לשכפל</h2>
+    <p style="font-size:19px">
+      קח את כל הניסויים הפדגוגיים, כלי ה-AI,
+      התרגילים והאפליקציות שיצרת —
+      והפוך אותם לשיטת הוראה אחת סדורה.
+    </p>
+    <p>
+      כזו שאפשר להפעיל בכיתה אחרת,
+      עם מורה אחר, ולבדוק אם היא באמת משפרת
+      הבנה, עצמאות ויכולת פתרון בעיות.
+    </p>
+    <p style="color:var(--green);font-weight:800;margin-top:20px">
+      פחות להמציא מחדש בכל שיעור.
+      יותר לבנות תשתית שמשפיעה לאורך זמן.
+    </p>
+  </section>
+
+</div>
+
+<footer>
+  2026 · מבוסס על השיחות שלנו · ללא פילטרים, עם הערכות ועם קצת הומור
+  <br><br>
+  NEXT STOP: 2027 →
+</footer>
+
+</div>
+</body>
+</html>
